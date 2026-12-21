@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-c
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: broken-c }
+  template:
+    metadata:
+      labels: { app: broken-c }
+    spec:
+      containers:
+      - name: api
+        image: iris-api:v1
+        imagePullPolicy: IfNotPresent
+        ports: [{ containerPort: 8000 }]
+        resources:
+          requests: { cpu: 100m, memory: 32Mi }
+          limits:   { cpu: 500m, memory: 32Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: broken-c
+spec:
+  type: NodePort
+  selector: { app: broken-c }
+  ports:
+  - port: 8000
+    targetPort: 8000

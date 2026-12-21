@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: iris-api
+spec:
+  type: NodePort
+  selector: { app: iris-api }
+  ports:
+  - port: 8000
+    targetPort: 8000
+    # nodePort: <배정표의 내 NodePort>   # [교내] 배정받은 번호를 넣고 주석 해제

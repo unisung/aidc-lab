@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: data-pvc }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 1Gi } }
+  # storageClassName: <교내 안내값>     # [AWS k3s]는 생략 시 local-path
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: pvc-writer }
+spec:
+  containers:
+  - name: box
+    image: busybox
+    command: ["sh", "-c", "date >> /data/log.txt; cat /data/log.txt; sleep 3600"]
+    volumeMounts: [{ name: data, mountPath: /data }]
+  volumes:
+  - name: data
+    persistentVolumeClaim: { claimName: data-pvc }
