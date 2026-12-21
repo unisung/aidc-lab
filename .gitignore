@@ -1,0 +1,17 @@
+# 키·비밀 정보는 절대 올리지 않습니다
+*.pem
+*.key
+id_*
+.env
+kubeconfig*
+*.kubeconfig
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 기타
+.DS_Store
+Thumbs.db
