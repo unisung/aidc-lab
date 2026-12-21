@@ -7,17 +7,19 @@
 
 | 환경 | Driver Version | CUDA Version (nvidia-smi 첫 줄) | 확인일 |
 |---|---|---|---|
-| 교내 GPU 노드 | | | |
-| AWS g6.xlarge (aidc-gpu-v1) | | | |
+| 교내 GPU 노드 | (확인 필요) | (확인 필요, 12.4 이상이어야 함) | |
+| AWS g6.xlarge (Deep Learning Base AMI with Single CUDA, Ubuntu 24.04) | 620.70.10 | 13.5 | 2026-12-21 |
 
 규칙: 컨테이너 이미지의 CUDA 버전 ≤ 두 환경 중 낮은 쪽의 CUDA Version
+
+참고: 최신 드라이버의 `nvidia-smi`는 첫 줄이 `KMD Version`(=드라이버)·`CUDA UMD Version`(=CUDA)으로, 이전 드라이버는 `Driver Version`·`CUDA Version`으로 나옵니다. 뜻은 같습니다.
 
 ## 컨테이너 이미지
 
 | 용도 | 이미지:태그 | 비고 |
 |---|---|---|
-| API 베이스 (iris-api, cancer-api) | python:3.11-slim → 정확한 버전으로 교체 (예: python:3.11.x-slim) | Dockerfile FROM |
-| GPU 확인 (L4-4, L7-3) | nvidia/cuda:12.4.1-base-ubuntu22.04 | 교내 CUDA Version이 12.4 이상인지 확인 |
+| API 베이스 (iris-api, cancer-api) | python:3.11.18-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf | Dockerfile FROM. sha256으로 고정해 태그가 바뀌어도 같은 이미지 |
+| GPU 확인 (L4-4, L7-3) | nvidia/cuda:12.4.1-base-ubuntu22.04 | AWS 동작 확인(2026-12-21). 교내 CUDA Version이 12.4 이상인지 확인 |
 | PyTorch (L4-4) | | 태그에 cuda 버전이 들어간 것 |
 | PVC 실습 (L7-2) | busybox → 정확한 버전으로 교체 | |
 
@@ -31,7 +33,21 @@ docker run --rm iris-api:v1 pip freeze | grep -iE "fastapi|uvicorn|scikit-learn|
 
 | 패키지 | 버전 |
 |---|---|
-| fastapi | |
-| uvicorn | |
-| scikit-learn | |
-| pandas (cancer-api) | |
+| fastapi | 0.168.3 |
+| starlette | 1.11.2 |
+| pydantic | 2.14.4 |
+| uvicorn | 0.58.0 |
+| scikit-learn | 1.9.1 |
+| numpy | 2.4.6 |
+| scipy | 1.17.1 |
+| pandas (cancer-api) | 3.1.2 |
+
+## 리허설 기록
+
+| 날짜 | 환경 | 확인 내용 | 결과 |
+|---|---|---|---|
+| 2026-12-21 | AWS g6.xlarge | CUDA 12.4 컨테이너에서 NVIDIA L4 인식 | 통과 |
+| 2026-12-21 | AWS g6.xlarge | iris-api 빌드(31초)·/predict setosa 0.9816 | 통과 |
+| 2026-12-21 | AWS g6.xlarge | cancer-api 빌드(35초)·malignant 1.0 / benign 0.0705 | 통과 |
+| | AWS g6.xlarge | k3s L5~L8, broken-a/b/c | |
+| | 교내 | L1~L8 학생 권한 | |
