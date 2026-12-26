@@ -1,0 +1,8 @@
+# 트랙 B 내 서버(t3.large) Python 환경. ~/mlops 가상환경에 설치
+# mlflow·dvc 버전은 12/27 리허설에서 동작 확인 후 고정 (VERSIONS.md)
+mlflow
+dvc
+scikit-learn==1.9.1
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2

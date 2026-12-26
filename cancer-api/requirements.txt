@@ -7,3 +7,5 @@ scikit-learn==1.9.1
 numpy==2.4.6
 scipy==1.17.1
 pandas==3.1.2
+# 12/25 추가: 모델 파일 저장·읽기 (scikit-learn 1.9.1과 함께 확인)
+joblib==1.6.0

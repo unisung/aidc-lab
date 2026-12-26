@@ -1,0 +1,27 @@
+# B10 부하 발생기: reg-api /predict를 쉬지 않고 호출 (입력값은 형식 확인용 가짜 값)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: load }
+  template:
+    metadata:
+      labels: { app: load }
+    spec:
+      containers:
+      - name: load
+        image: busybox:1.36
+        command: ["sh", "-c"]
+        args:
+        - |
+          BODY="[{\"features\": [$(seq -s, 1 30)]}]"
+          while true; do
+            wget -q -O- --header "Content-Type: application/json" \
+              --post-data "$BODY" http://reg-api:8000/predict >/dev/null 2>&1
+          done
+        resources:
+          requests: { cpu: 50m, memory: 16Mi }
+          limits:   { cpu: 200m, memory: 32Mi }

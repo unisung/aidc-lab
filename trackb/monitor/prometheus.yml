@@ -1,0 +1,5 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: reg-api
+    static_configs: [{ targets: ["host.docker.internal:8001"] }]   # Docker로 띄운 reg-api

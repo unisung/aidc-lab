@@ -1,0 +1,10 @@
+# B18 이미지 태그는 VERSIONS.md의 고정값으로 바꿔 사용
+services:
+  prometheus:
+    image: prom/prometheus:<지정 태그>
+    ports: ["9090:9090"]
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  grafana:
+    image: grafana/grafana:<지정 태그>
+    ports: ["3000:3000"]

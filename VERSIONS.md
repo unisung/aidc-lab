@@ -23,6 +23,14 @@
 | PyTorch (L4-4) | | 태그에 cuda 버전이 들어간 것 |
 | PVC 실습 (L7-2) | busybox → 정확한 버전으로 교체 | |
 
+## 쿠버네티스 (AWS 학생 서버)
+
+| 항목 | 버전 | 설치 방법 |
+|---|---|---|
+| k3s | v1.37.4+k3s1 | `curl -sfL https://get.k3s.io \| INSTALL_K3S_VERSION=v1.37.4+k3s1 sh -s - --write-kubeconfig-mode 644` |
+
+설치 후 `export KUBECONFIG=$HOME/.kube/config`를 ~/.bashrc에 넣어야 기본 네임스페이스 설정이 저장됩니다.
+
 ## Python 패키지
 
 리허설 환경에서 동작 확인 후 아래 명령으로 고정하고 각 폴더의 requirements.txt를 교체합니다.
@@ -41,6 +49,8 @@ docker run --rm iris-api:v1 pip freeze | grep -iE "fastapi|uvicorn|scikit-learn|
 | numpy | 2.4.6 |
 | scipy | 1.17.1 |
 | pandas (cancer-api) | 3.1.2 |
+| joblib (cancer-api) | 1.6.0 (12/25 추가, 모델 파일 저장·읽기) |
+| JupyterLab (M8, 서버 가상환경) | 버전 미고정 — 12/26 강사 리허설에서 확인한 버전을 여기에 적고 고정 |
 
 ## 리허설 기록
 
@@ -49,5 +59,10 @@ docker run --rm iris-api:v1 pip freeze | grep -iE "fastapi|uvicorn|scikit-learn|
 | 2026-12-21 | AWS g6.xlarge | CUDA 12.4 컨테이너에서 NVIDIA L4 인식 | 통과 |
 | 2026-12-21 | AWS g6.xlarge | iris-api 빌드(31초)·/predict setosa 0.9816 | 통과 |
 | 2026-12-21 | AWS g6.xlarge | cancer-api 빌드(35초)·malignant 1.0 / benign 0.0705 | 통과 |
-| | AWS g6.xlarge | k3s L5~L8, broken-a/b/c | |
+| 2026-12-21 | AWS g6.xlarge | 고정 버전으로 재빌드 후 /predict setosa 0.9816 | 통과 |
+| 2026-12-21 | AWS g6.xlarge | k3s v1.37.4 설치·노드 Ready, 이미지 import | 통과 |
+| 2026-12-21 | AWS g6.xlarge | L5 네임스페이스: KUBECONFIG 없으면 set-context 권한 오류 → 가이드에 export 추가 | 수정 반영 |
+| 2026-12-21 | AWS g6.xlarge | L6 배포·NodePort·자가 치유·스케일·v2 롤링 업데이트·되돌리기 | 통과 |
+| 2026-12-21 | AWS g6.xlarge | probe 없을 때 업데이트 직후 연결 실패 확인 → L6-5 도전 과제로 활용 | 확인 |
+| | AWS g6.xlarge | L7 ConfigMap·PVC·GPU Pod, L8 broken-a/b/c | |
 | | 교내 | L1~L8 학생 권한 | |
