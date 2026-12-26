@@ -12,6 +12,15 @@ __pycache__/
 .venv/
 venv/
 
+# 노트북·모델 (M8)
+.ipynb_checkpoints/
+*.joblib
+
+# MLflow (트랙B)
+mlflow.db
+mlruns/
+mlartifacts/
+
 # 기타
 .DS_Store
 Thumbs.db
