@@ -1,5 +1,6 @@
-"""B4 MLflow 실험 기록. 사용: python train.py s<학번>"""
-import sys
+"""B4 MLflow 실험 기록. 사용: python train.py s<학번>
+4일차 팀: MLFLOW_TRACKING_URI=http://<A 서버 IP>:5000 python train.py team<번호>"""
+import os, sys
 import mlflow, mlflow.sklearn
 from sklearn.datasets import load_breast_cancer
 from sklearn.linear_model import LogisticRegression
@@ -9,7 +10,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 SID = sys.argv[1] if len(sys.argv) > 1 else "s000"
-mlflow.set_tracking_uri("http://localhost:5000")
+mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000"))
 mlflow.set_experiment(f"{SID}-cancer")
 X, y = load_breast_cancer(return_X_y=True)           # 0=악성, 1=양성
 Xtr, Xte, ytr, yte = train_test_split(X, y, stratify=y, random_state=42)

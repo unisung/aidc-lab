@@ -1,6 +1,6 @@
-# 트랙 B 내 서버(t3.large) Python 환경. ~/mlops 가상환경에 설치
-# mlflow·dvc 버전은 12/27 리허설에서 동작 확인 후 고정 (VERSIONS.md)
-mlflow
+# 트랙 B 내 서버(m7i-flex.large) Python 환경. ~/mlops 가상환경에 설치
+# mlflow는 12/28 설치 버전으로 고정, dvc는 확인 후 고정. MLflow 3.x는 mlflow server에 --allowed-hosts, --cors-allowed-origins 필요
+mlflow==3.19.0
 dvc
 scikit-learn==1.9.1
 numpy==2.4.6
