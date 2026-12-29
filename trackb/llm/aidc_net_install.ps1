@@ -44,7 +44,7 @@ else {
   Start-Sleep 5
   docker exec ollama ollama pull qwen3:8b
   $rc = $LASTEXITCODE
-  docker stop ollama | Out-Null
+  docker rm -f ollama | Out-Null      # 실습 7-3에서 같은 이름으로 다시 만든다
   if ($rc -ne 0) { Fail "qwen3:8b 받기 실패. 다시 실행하세요." }
   Ok "ollama $(DirGB "$Dest\ollama")GB"
 }
