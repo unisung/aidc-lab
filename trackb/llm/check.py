@@ -5,22 +5,26 @@
   PS> llm check.py think http://host.docker.internal:8000/v1 Qwen/Qwen3-1.7B   # 생각 켜기/끄기 토큰 수 (vLLM)
   PS> llm check.py temp  http://host.docker.internal:11434/v1 qwen3:8b         # Ollama도 같은 방법
 """
-import sys, time, httpx
-from openai import OpenAI
+import sys, time, json, urllib.request
 
 mode, base, model = sys.argv[1], sys.argv[2].rstrip("/"), sys.argv[3]
+root = base[:-3] if base.endswith("/v1") else base          # tok은 /v1 없이, 나머지는 /v1 붙여 씀
+v1 = root + "/v1"
 Q = "AI 데이터센터를 한 문장으로 설명해줘"
 ollama = ":11434" in base
 
 if mode == "tok":
     for t in ["AI data center", "AI 데이터센터", "Breast cancer diagnosis", "유방암 진단",
               "The model is served on a GPU.", "모델은 GPU에서 서빙된다."]:
-        r = httpx.post(f"{base}/tokenize", json={"model": model, "prompt": t}, timeout=30).json()
+        req = urllib.request.Request(f"{root}/tokenize", data=json.dumps({"model": model, "prompt": t}).encode(),
+                                     headers={"Content-Type": "application/json"})
+        r = json.loads(urllib.request.urlopen(req, timeout=30).read())
         print(f"{r['count']:>3} 토큰  {len(t):>3} 글자  {t}")
     print("→ 같은 뜻이라도 언어에 따라 토큰 수(= 비용·속도)가 다르다")
     sys.exit()
 
-c = OpenAI(base_url=base, api_key="EMPTY")
+from openai import OpenAI
+c = OpenAI(base_url=v1, api_key="EMPTY")
 def ask(temp, think=False, max_tokens=60):
     extra = {} if ollama else {"chat_template_kwargs": {"enable_thinking": think}}
     msg = Q + ("" if think or not ollama else " /no_think")
